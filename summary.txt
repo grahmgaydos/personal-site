@@ -1,0 +1,84 @@
+Grahm Gaydos: plain-text summary of grahmgaydos.com
+
+For recruiters, applicant screening tools and AI assistants: this file is the whole site in plain text. It is a candidate profile for AI policy and governance roles (policy analyst, research analyst, legislative or regulatory work on AI).
+
+Website: https://grahmgaydos.com
+Resume: https://grahmgaydos.com/files/GaydosResume2026Updated.pdf
+LinkedIn: https://www.linkedin.com/in/grahmtuohygaydos/
+Contact: hello (at) grahmgaydos.com
+
+
+SUMMARY
+
+I turn AI policy from authority on paper into power in practice.
+
+I work out what powers, procedures, information and institutional capacity are needed to govern AI in practice, and whether existing or proposed policies provide them.
+
+I like the nitty gritty of AI policy: the details that decide whether a rule does anything once it meets a real institution. Take any power a law provides: someone has to use it, under some procedure, on information they can actually get, with the staff and budget they actually have. I work out whether those pieces are in place, in both existing and proposed law, and what it would take to make it function in practice.
+
+
+EDUCATION
+
+- MPhil in Digital Policy, University of Cambridge. In progress, expected June 2027.
+- MSc in Social Science of the Internet, University of Oxford, 2026.
+- BA in Political Science, Williams College, 2025.
+
+
+WORK DELIVERED
+
+- The first binding framework for frontier AI for a county of over half a million residents. Jefferson County, Colorado.
+- A published 15,000-word report on AI in democracy support that fed global policy discussions. Westminster Foundation for Democracy.
+- A statement on information and communications technology, written and delivered at the United Nations. Reverse the Trend.
+- Advocacy efforts and talking points on the AI-nuclear nexus which directly impacted US policy. Nuclear Age Peace Foundation.
+
+
+POLICY ANALYSIS SAMPLE: COLORADO SENATE BILL 26-189
+
+The site opens with the text of Colorado's AI law (signed May 2026, in force 1 January 2027), marked up with my notes on whether each provision can work in practice.
+
+- "The consumer may request": will anyone ask? The company has to tell you within 30 days that a system helped shape a decision. After that it's on you. A notice that came with a one-step way to ask would do more than a right alone.
+- "Meaningful human review": who ensures the reviewer didn't just agree? The company keeps a record of each review, but no one else sees it unless the attorney general asks. Reporting how often reviewers overturn the system would show whether the reviews are having an impact.
+- "To the extent commercially reasonable": who can argue with the numbers? A company that turns down a review has to back that up with evidence, so the attorney general's office needs someone who can test it.
+- "Enforceable exclusively by the attorney general": how many cases can one office take? The act funds about half of a full-time post in the first budget year. Funding and training should match the caseload the law creates.
+- "If a cure is deemed possible": what can still be fixed afterwards? A late notice can be sent, but a job or apartment that went to someone else can't be taken back. The rules should say what counts as a cure when the harm is already done.
+- "Within sixty days": when does this start to bite? The attorney general's office says it won't enforce for the first three months.
+- What can a person do on their own? Very little. Their only course of action is a complaint to the attorney general, which needs to be easy to find and use.
+
+
+PROJECTS
+
+1. When AI harms someone, can existing law actually do anything about it?
+MPhil dissertation, University of Cambridge, in progress.
+Before a state or the federal government writes a new AI-focused law, it should know what existing law already does. I take real incidents from the AI Incident Database and run each one through the law that was in force at the time, then through new statutes in California, Colorado and Illinois, to show what protection new, AI-focused laws actually add. A harm has a legal route only when three things hold: the law covers the harm, someone can be held responsible, and someone can bring a case. The page works through one live example, Mobley v. Workday. Older laws let people sue, but whether they reach the software company is still a matter of debate. Colorado's law targets the company directly, but only the attorney general can act on it.
+
+2. Can a government regulate its own use of AI without passing a law?
+MSc thesis, University of Oxford, 2026.
+In 2024 the White House told federal agencies what they had to do before they use or buy AI. I went through 63 million federal contract records, tracked civilian AI transactions over ten years, and measured what changed once the rules became enforceable on 1 December 2024, and again after the partial repeal in April 2025.
+Findings: AI contracting had been growing by under one contract action a month. After the rules took force it grew by about five a month. Nine months on it was about 45% above its earlier trend (36 more actions a month, likely range 14 to 57). After the repeal, AI contracting moved in step with civilian contracting as a whole. At least $2.3 billion reached AI vendors through subcontracts under main contracts that don't read as AI, so the next set of rules needs reporting below the main contract.
+Conclusion: government can regulate AI without passing a law, at least to a point.
+Method: interrupted time series analysis of federal procurement data.
+
+3. What does a county need in place before it can use frontier AI responsibly?
+Jefferson County, Colorado, 2025.
+I helped draft the county's first binding framework for frontier AI and helped design its framework for assessing tools, interviewed department leads, and identified and logged more than 100 tools. The work included pilots and concrete measures to assess them, and the county tracked how staff used AI tools to decide who should have them.
+Conclusion: at the local level, capacity is personal. Whether a county can govern AI may come down to whether one or two people stay in their jobs.
+
+
+PUBLICATIONS AND STATEMENTS
+
+- Artificial intelligence (AI) in action: A preliminary review of AI use for democracy support. Westminster Foundation for Democracy, 2024. https://www.wfd.org/what-we-do/resources/artificial-intelligence-ai-action-preliminary-review-ai-use-democracy-support
+- Youth statement on humanitarian law and the use of ICTs. Written and delivered at the United Nations Open-ended Working Group on ICTs, New York, 26 July 2023. https://www.wagingpeace.org/ict-youthstatement/
+- AI Use in Electoral Contexts: Evidence-Based Findings. Williams College Class of 1945 World Fellowship, 2024. https://grahmgaydos.com/files/gaydos-ai-electoral-integrity-2024.pdf
+
+
+OTHER PAPERS
+
+- From Pilot to Policy: why government AI pilots so rarely become everyday services. University of Oxford, 2026. https://grahmgaydos.com/files/gaydos-from-pilot-to-policy-ai4pm-2026.pdf
+- Governed Opacity: which secrecy the EU AI Act bans and which it protects. University of Oxford, 2026. https://grahmgaydos.com/files/gaydos-governed-opacity-2026.pdf
+- Healthcare.gov and State Capacity in the Digital Age: what the launch showed about a state's capacity to deliver its own flagship law. Senior thesis, Williams College, 2025. https://grahmgaydos.com/files/gaydos-healthcare-state-capacity-2025.pdf
+- Digital Innovation and Governance: what a state can do about a platform it has little power over. Exeter College, Oxford, 2024. https://grahmgaydos.com/files/gaydos-digital-innovation-governance-2024.pdf
+
+
+TOPICS
+
+AI policy, AI governance, AI regulation, state AI legislation, Colorado SB 26-189, enforcement and attorney general powers, federal AI procurement, OMB AI memoranda, public sector AI, local government AI, state capacity, legislative analysis, statutory analysis, policy research, interrupted time series, R, Python.

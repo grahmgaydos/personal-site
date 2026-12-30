@@ -1,0 +1,243 @@
+/* Grahm Gaydos. The choices behind these values are in DESIGN.md. */
+@font-face{font-family:"Libre Franklin";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/libre-franklin-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/libre-franklin-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-weight:800;font-style:normal;font-display:swap;src:url(fonts/libre-franklin-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-weight:800;font-style:italic;font-display:swap;src:url(fonts/libre-franklin-latin-800-italic.woff2) format("woff2")}
+@font-face{font-family:"Vollkorn";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/vollkorn-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Vollkorn";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/vollkorn-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Vollkorn";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/vollkorn-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Vollkorn";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/vollkorn-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Libre Caslon Text";font-weight:400;font-display:swap;src:url(fonts/libre-caslon-text-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Caslon Text";font-weight:700;font-display:swap;src:url(fonts/libre-caslon-text-latin-700-normal.woff2) format("woff2")}
+
+:root{
+  --paper:#f3f2ed; --sheet:#fdfdfb; --ink:#1a1916; --soft:#55524a; --law:#716e66; --rule:#d6d3c9; --pen:247,223,62;
+  --sans:"Vollkorn",Georgia,serif; --serif:"Libre Franklin",Helvetica,Arial,sans-serif; --lawf:"Libre Caslon Text","Times New Roman",serif;
+  --edge:clamp(20px,4vw,64px); --bar:54px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 var(--sans);font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+p,h1,h2,h3,ol,ul,figure,table{margin:0;padding:0}
+ol,ul{list-style:none}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[id]{scroll-margin-top:calc(var(--bar) + 24px)}
+
+/* The highlighter: uneven ends, slightly see-through, drawn left to right. */
+mark{color:inherit;background:linear-gradient(101deg,rgba(var(--pen),0) .8%,rgba(var(--pen),.95) 2.6%,rgba(var(--pen),.78) 50%,rgba(var(--pen),.9) 96.5%,rgba(var(--pen),0) 98.6%) no-repeat 0 50%/100% 100%;padding:.14em .3em .08em;margin:0 -.3em;border-radius:.5em .25em .6em .2em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 800ms cubic-bezier(.3,0,.2,1)}
+mark.pen{background:linear-gradient(100deg,rgba(var(--pen),0) .6%,rgba(var(--pen),.95) 1.8%,rgba(var(--pen),.8) 60%,rgba(var(--pen),.92) 97.6%,rgba(var(--pen),0) 99.2%) no-repeat 0 78%/100% 46%;padding:0 .16em;margin:0 -.16em;border-radius:0;white-space:nowrap}
+.js mark:not(.inked){background-size:0 100%}
+.js mark.pen:not(.inked){background-size:0 46%}
+.lead mark.pen,.lead-q h3 mark.pen{white-space:normal}
+
+/* Top bar */
+.bar{position:sticky;top:0;z-index:10;height:var(--bar);padding:0 var(--edge);display:flex;align-items:center;justify-content:space-between;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar .nm{font-weight:650;font-size:16px;text-decoration:none}
+.bar nav{display:flex;gap:28px}
+.bar nav a{font-size:14.5px;color:var(--soft);text-decoration:none;padding:6px 0}
+.bar nav a:hover{color:var(--ink)}
+.bar nav a.ext{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.bar nav a.ext:first-of-type{margin-left:14px}
+.bar nav a.here{color:var(--ink);background:linear-gradient(rgba(var(--pen),.9),rgba(var(--pen),.9)) no-repeat 0 82%/100% 38%}
+
+/* Opening: what I do on the left, the bill I've marked up on the right */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(32px,5vw,80px);padding:0 var(--edge) 72px;overflow-x:clip}
+.left{position:sticky;top:var(--bar);align-self:start;padding:clamp(40px,9vh,96px) 0 24px}
+.left h1{font:440 clamp(38px,4.3vw,64px)/1.08 var(--serif);letter-spacing:-.022em}
+.left h1 em{font-style:italic}
+.msg{margin-top:26px;font-size:18.5px;line-height:1.55;max-width:30em}
+.who{margin-top:44px;display:flex;align-items:center;gap:26px;font-size:14.5px;line-height:1.55;color:var(--soft)}
+.card{background:#fff;border:1px solid var(--rule);padding:7px 7px 24px;box-shadow:0 10px 24px -18px rgba(26,25,22,.5)}
+.card img{width:100%;height:auto;display:block}
+.who .card{width:132px;flex:none;transform:rotate(-3deg)}
+.who b{color:var(--ink);font-weight:650;font-size:17px}
+
+.desk{position:relative;padding-top:38px}
+.sheet{background:var(--sheet);border:1px solid var(--rule);padding:38px clamp(26px,3.6vw,54px) 34px;transform:rotate(1.1deg);transform-origin:20% 0;font:400 12.5px/2.05 var(--lawf);letter-spacing:.04em;color:var(--law);box-shadow:0 1px 0 #fff inset,0 18px 40px -28px rgba(26,25,22,.35)}
+.sheet p{margin-bottom:.5em}
+.sheet .cap{font:400 13.5px/1.5 var(--sans);letter-spacing:0;color:var(--soft);padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--rule)}
+.sheet .cap b{display:block;font:440 25px/1.2 var(--serif);letter-spacing:-.01em;color:var(--ink);margin-bottom:3px}
+.sheet .om{text-align:center;letter-spacing:.6em;margin:.1em 0 .5em}
+.sheet mark{color:var(--ink);cursor:pointer}
+.sheet mark:hover,.sheet mark.open{box-shadow:inset 0 -2px 0 var(--ink)}
+.sheet .src{font:400 12.5px/1.5 var(--sans);letter-spacing:0;color:var(--soft);margin:22px 0 0;padding-top:14px;border-top:1px solid var(--rule)}
+
+.unfold{display:none}
+.tag{display:none}
+.js .sheet .tag{display:block;position:absolute;top:-20px;right:-18px;margin:0;transform:rotate(6deg);background:rgb(var(--pen));color:var(--ink);font:650 14.5px/1 var(--sans);letter-spacing:0;padding:11px 15px 12px;border-radius:3px 9px 4px 8px;box-shadow:0 8px 16px -9px rgba(26,25,22,.55)}
+.tag .n{display:none}
+
+/* My notes. Without scripts they sit under the bill as a numbered list; with scripts they open from the marks. */
+.notes{margin-top:34px;padding-left:1.4em;list-style:decimal;font-size:14.5px;line-height:1.5;color:var(--soft)}
+.notes li{margin-bottom:12px}
+.js .notes{display:none}
+.note{position:absolute;z-index:20;width:min(340px,calc(100vw - 24px));background:var(--sheet);border-left:5px solid rgb(var(--pen));padding:16px 40px 18px 18px;font-size:14.5px;line-height:1.5;color:var(--soft);box-shadow:0 2px 0 rgba(26,25,22,.04),0 18px 40px -16px rgba(26,25,22,.45)}
+.note[hidden]{display:none}
+.note.in{animation:note-in 520ms cubic-bezier(.2,.7,.2,1) both}
+.note.in .ask{animation:note-line 420ms 120ms cubic-bezier(.2,.7,.2,1) both}
+.note.in #note-b p:not(.ask){animation:note-line 460ms 300ms cubic-bezier(.2,.7,.2,1) both}
+.note::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:rgb(var(--pen));transform:scaleX(0);transform-origin:0 50%}
+.note.tour.in::after{animation:note-wait 5600ms linear both}
+@keyframes note-in{from{clip-path:inset(-50px -50px 100% -50px);transform:translateY(-6px)}to{clip-path:inset(-50px);transform:none}}
+@keyframes note-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes note-line{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes note-wait{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ask{font:440 22px/1.2 var(--serif);letter-spacing:-.01em;color:var(--ink);margin-bottom:7px}
+.notes .ask{font-size:17px;margin-bottom:2px}
+#note-x{position:absolute;top:6px;right:6px;width:30px;height:30px;font-size:20px;line-height:1;color:var(--soft)}
+#note-x:hover{color:var(--ink)}
+
+/* Sections */
+.sec{padding:clamp(64px,8vw,116px) var(--edge) 0}
+.sec h2{font:440 clamp(30px,3vw,42px)/1.1 var(--serif);letter-spacing:-.018em;margin-bottom:30px}
+.lead{font:400 clamp(23px,2.5vw,34px)/1.34 var(--serif);letter-spacing:-.012em;max-width:27em}
+.prose{margin-top:26px;max-width:38em}
+.prose p+p{margin-top:16px}
+.jobs{margin-top:20px;max-width:38em;font-size:15.5px;line-height:1.45}
+.jobs li{padding:6px 0;border-top:1px solid var(--rule)}
+.jobs b{font-weight:600;display:block}
+.jobs span{color:var(--soft);font-size:14px}
+
+/* What I do, on the same two columns as the opening. The photograph is shown whole, never cropped */
+.do{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(32px,5vw,80px);align-items:start}
+.big{width:100%;max-width:430px;justify-self:center;padding:10px 10px 34px;transform:rotate(1.1deg)}
+
+/* Projects. A heavy rule and a deep gap open each one, so every project reads as its own piece of work */
+.lead-q{padding:30px 0 0;margin-top:clamp(88px,10vw,150px);border-top:6px solid var(--ink)}
+#questions h2+.lead-q{margin-top:0}
+.lead-q h3{margin:10px 0 26px;font:440 clamp(30px,3.9vw,56px)/1.08 var(--serif);letter-spacing:-.02em;max-width:19em;text-wrap:balance}
+.case,.body{max-width:44em}
+.case p+p{margin-top:16px}
+.lead-q mark{color:var(--ink)}
+.lead-q .fig{margin-top:44px;border-top-width:1px}
+.lead-q .out{font-size:clamp(21px,1.9vw,27px);line-height:1.32;max-width:44em;margin-top:22px}
+.lead-q h3{max-width:24em}
+@media (min-width:1100px){
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(40px,5vw,80px);align-items:start}
+  .pair .fig{margin-top:6px}
+  .pair .out{font-size:clamp(19px,1.6vw,23px)}
+}
+#shift-svg{max-width:900px}
+
+.meta{font-size:14px;color:var(--soft)}
+.lead mark{color:var(--ink)}
+.links{margin-top:14px;font-size:14.5px}
+
+.fig{border-top:2px solid var(--ink);padding-top:12px}
+.fig figcaption{font-size:14px;color:var(--soft);margin-bottom:14px}
+.out{font:400 19px/1.4 var(--serif);min-height:2.9em;margin-top:16px;max-width:30em}
+.out b{font-weight:600}
+.fine{font-size:13px;color:var(--soft);margin-top:4px}
+.fine button{text-decoration:underline;text-underline-offset:.2em;margin-left:6px}
+
+.test table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+.test thead th{font:italic 500 19px/1.25 var(--serif);text-align:left;padding:0 24px 12px 0}
+.test tbody th{font:440 21px/1.25 var(--serif);text-align:left;vertical-align:top;padding:18px 32px 18px 0;width:28%}
+.test tbody td{vertical-align:top;padding:16px 24px 16px 0;width:36%}
+.test tbody tr{border-top:1px solid var(--rule)}
+.test tbody tr:last-child{border-bottom:1px solid var(--ink)}
+#route label{display:flex;gap:14px;align-items:flex-start;cursor:pointer}
+#route label span{padding-top:2px;color:var(--soft);transition:color 200ms}
+#route input:checked+span{color:var(--ink)}
+#effects tbody td:nth-child(2),#county tbody td:nth-child(2){color:var(--soft)}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;margin:0;cursor:pointer;vertical-align:middle}
+#route input{flex:none;width:26px;height:26px;border:1px solid var(--ink);background:var(--sheet);transition:background-color 200ms}
+#route input:checked{background:rgb(var(--pen)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%231a1916' stroke-width='1.5'/%3E%3C/svg%3E") center/20px no-repeat}
+
+#shift-svg svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+#shift-svg text{font:400 12px var(--sans);fill:var(--soft)}
+#shift-svg .k{fill:var(--ink);font-weight:600}
+
+.more{margin-top:clamp(88px,10vw,150px);padding:26px 0 0;border-top:1px solid var(--rule)}
+.more h3{font:400 14px var(--sans);color:var(--soft);margin-bottom:6px}
+.more li{padding:5px 0;max-width:60em}
+.more a{font-size:15.5px;line-height:1.4;color:var(--ink)}
+.more span{font-size:14px;color:var(--soft);margin-left:10px}
+
+/* On the record */
+.rec-wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.rec li{padding:0 0 26px;max-width:42em}
+.rec h3{font:440 22px/1.28 var(--serif);letter-spacing:-.008em}
+
+.rec p{margin-top:5px;color:var(--soft);font-size:15.5px}
+.snap{transform:rotate(2deg);max-width:440px;width:100%}
+.snap figcaption{margin:9px 0 -14px;font-size:13px;color:var(--soft)}
+
+/* Work with me */
+.reach{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 34px;font-size:18px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:clamp(64px,8vw,110px);padding:20px var(--edge) 28px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--soft)}
+
+
+/* Type. Headlines are heavy Libre Franklin, the way a newspaper sets them; everything Grahm says at length is Vollkorn, a book serif. The law keeps its own Caslon. */
+.left h1{font-weight:800;letter-spacing:-.04em;line-height:1.02;font-size:clamp(34px,3.55vw,52px)}
+.left h1 em{font-style:italic}
+.sec h2{font-weight:800;letter-spacing:-.035em}
+.lead-q h3{font-weight:800;letter-spacing:-.038em;line-height:1.04;font-size:clamp(28px,3.6vw,52px)}
+.ask{font-weight:800;letter-spacing:-.025em;font-size:20px}
+.test thead th{font-style:normal;font-weight:600;font-size:15px}
+.test tbody th{font-weight:600;font-size:17.5px;letter-spacing:-.01em}
+.rec h3{font-weight:600;font-size:19px}
+.sheet .cap b{font-family:var(--lawf);font-weight:700;font-size:23px}
+.jobs b,.who b,.bar .nm,.bar nav a,#shift-svg text,.tag,.unfold{font-family:var(--serif)}
+.lead,.out,.lead-q .out{font-family:var(--sans);letter-spacing:0}
+.lead{font-size:clamp(21px,2.1vw,28px);line-height:1.38}
+.out,.lead-q .out{font-size:clamp(19px,1.7vw,24px);line-height:1.4}
+.out b{font-weight:700}
+.msg{font-size:20px}
+.who,.meta,.fig figcaption,.jobs span,.more span{font-size:15px}
+.sheet .cap,.sheet .src,.note,.notes,.tag{font-variant-numeric:lining-nums}
+.sheet .cap{font-family:var(--sans)}
+
+@media (max-width:860px){
+  :root{--bar:82px}
+  .bar{flex-direction:column;align-items:stretch;justify-content:center;gap:2px}
+  .bar nav{justify-content:space-between;gap:12px}
+  .bar nav a.ext{display:none}
+  .bar nav a{font-size:14px;white-space:nowrap;padding:7px 0}
+  .do{display:block}
+  .tag .w{display:none}
+  .tag .n{display:inline}
+  .js .sheet .tag{top:-16px;right:-2px;font-size:13.5px;padding:9px 12px 10px}
+  .big{max-width:340px;margin:34px auto 0}
+  .lead-q{padding-top:22px}
+  .js .rest:not(.shown){display:none}
+  .js .unfold{display:block;margin:14px 0 4px;padding:10px 0;font:500 14.5px var(--sans);letter-spacing:0;color:var(--ink);text-decoration:underline;text-underline-offset:.25em}
+  #shift-svg text{font-size:15.5px}
+  .sheet mark{box-shadow:inset 0 -1.5px 0 var(--ink)}
+  .stage{display:block;padding-bottom:40px}
+  .left{position:static;padding:30px 0 0}
+  .more span{display:block;margin-left:0}
+  .left h1{font-size:clamp(25px,7.4vw,38px)}
+  .msg{font-size:17px;margin-top:18px}
+  .who{margin-top:26px;font-size:13.5px;gap:14px}
+  .who .card{width:96px}
+  .desk{padding-top:30px;margin:0 -6px}
+  .sheet{transform:rotate(.6deg);font-size:11.5px;line-height:2;padding:26px 20px 24px}
+  .sheet .cap b{font-size:21px}
+  .note{position:fixed;left:12px!important;right:12px;top:auto!important;bottom:12px;width:auto}
+  .note.in{animation-name:note-up}
+  .rec-wrap{display:block}
+  .lead-q .fig{margin-top:30px}
+  .snap{margin:0 0 34px;max-width:none}
+  .test thead tr,.test tbody tr{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+  .test thead td{display:none}
+  .test thead th{font-size:16px;padding:0 0 10px;align-self:end}
+  .test tbody th{grid-column:1/-1;width:auto;padding:14px 0 2px;font-size:19px}
+  .test tbody td{width:auto;padding:8px 0 16px;font-size:14.5px}
+  #route label{gap:9px}
+  #route input{width:24px;height:24px}
+  .out{min-height:5.6em}
+}
+@media (max-width:374px){
+  .left h1{font-size:7.2vw}
+  .bar nav a{font-size:12.5px}
+  .bar nav{gap:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  mark,#route input{transition:none}
+  .note.in,.note.in .ask,.note.in #note-b p,.note.in::after{animation:none!important}
+}
