@@ -1,1203 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Grahm Gaydos — AI policy, procurement, digital state capacity</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #FFFFFF;
-    --bg-2: #F7F7F5;
-    --bg-3: #EFEFED;
-    --border: rgba(0, 0, 0, 0.09);
-    --border-2: rgba(0, 0, 0, 0.16);
-    --text: #1A1A1C;
-    --text-2: #45454C;
-    --text-3: #85858D;
-    --accent: #1B3358;
-    --accent-bright: #27476F;
-    --accent-tint: rgba(27, 51, 88, 0.07);
-    --accent-line: rgba(27, 51, 88, 0.3);
-    --sans: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--sans);
-    font-size: 15px;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  ::selection { background: var(--accent); color: #fff; }
-  a { color: inherit; text-decoration: none; }
-  button { font: inherit; background: none; border: 0; color: inherit; cursor: pointer; }
-
-  /* ============ FEATURED (top banner) ============ */
-  .featured {
-    background: var(--bg-2);
-    padding: 20px 32px;
-    border-bottom: 1px solid var(--border);
-  }
-  .featured-inner {
-    display: flex;
-    align-items: baseline;
-    gap: 24px;
-  }
-  .featured-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-3);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    flex-shrink: 0;
-  }
-  .featured-marquee {
-    flex: 1;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
-  }
-  .featured-track {
-    display: flex;
-    align-items: baseline;
-    width: max-content;
-    font-size: 15px;
-    letter-spacing: -0.01em;
-    line-height: 1.4;
-    animation: featuredScroll 40s linear infinite;
-    will-change: transform;
-  }
-  .featured-marquee:hover .featured-track { animation-play-state: paused; }
-  .featured-group {
-    display: inline-flex;
-    align-items: baseline;
-    white-space: nowrap;
-  }
-  @keyframes featuredScroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .featured-track { animation: none; }
-  }
-  .featured-link-inline {
-    color: var(--text);
-    font-weight: 500;
-    display: inline-flex;
-    align-items: baseline;
-    gap: 6px;
-    padding: 4px 0;
-    border-bottom: 1px solid transparent;
-    transition: color 0.2s ease, border-bottom-color 0.2s ease;
-  }
-  .featured-link-inline:hover {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
-  .featured-link-inline .meta {
-    font-size: 12px;
-    color: var(--text-3);
-    font-weight: 400;
-  }
-  .featured-link-inline:hover .meta { color: var(--accent); }
-  .featured-divider {
-    color: var(--text-3);
-    margin: 0 14px;
-    user-select: none;
-  }
-
-  /* ============ HERO ============ */
-  .hero {
-    position: relative;
-    min-height: calc(100vh - 60px);
-    overflow: hidden;
-  }
-  .hero-photo {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 56%;
-    height: 100%;
-    background: var(--bg-3);
-    overflow: hidden;
-  }
-  .hero-photo-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 30%;
-  }
-  .hero-photo::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(90deg, var(--bg) 0%, rgba(255,255,255,0.95) 20%, rgba(255,255,255,0.55) 35%, transparent 50%),
-      linear-gradient(180deg, transparent 0%, transparent 60%, rgba(255,255,255,0.9) 100%);
-  }
-  .hero-content {
-    position: relative;
-    z-index: 5;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 80px 32px 60px;
-    min-height: calc(100vh - 60px);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-  }
-  .hero-title {
-    font-weight: 600;
-    font-size: clamp(42px, 6.5vw, 92px);
-    line-height: 1.0;
-    letter-spacing: -0.035em;
-    margin-bottom: 32px;
-    max-width: 1100px;
-  }
-  .hero-title .accent { color: var(--accent); }
-  .hero-bio {
-    max-width: 500px;
-    font-size: 17px;
-    line-height: 1.55;
-    color: var(--text-2);
-    margin-bottom: 36px;
-  }
-  .hero-bio strong { color: var(--text); font-weight: 600; }
-
-  .hero-cta-row {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 48px;
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 13px 22px;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 500;
-    transition: all 0.2s ease;
-    border: 1px solid transparent;
-  }
-  .btn-primary {
-    background: var(--accent);
-    color: #fff;
-  }
-  .btn-primary:hover {
-    background: var(--accent-bright);
-    transform: translateY(-2px);
-  }
-  .btn-secondary {
-    background: var(--bg);
-    color: var(--text);
-    border-color: var(--border-2);
-  }
-  .btn-secondary:hover {
-    background: var(--bg-2);
-    transform: translateY(-2px);
-  }
-  .btn .arrow { transition: transform 0.2s ease; }
-  .btn:hover .arrow { transform: translateX(3px); }
-
-  .hero-meta-strip {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 32px;
-    padding-top: 28px;
-    border-top: 1px solid var(--border);
-    max-width: 880px;
-  }
-  .hero-stat-num {
-    font-size: 28px;
-    font-weight: 600;
-    color: var(--text);
-    letter-spacing: -0.02em;
-    line-height: 1;
-    margin-bottom: 6px;
-  }
-  .hero-stat-label {
-    font-size: 11px;
-    color: var(--text-3);
-    letter-spacing: 0.02em;
-    line-height: 1.4;
-  }
-
-  /* ============ REVEAL ============ */
-  .reveal { opacity: 0; transform: translateY(20px); animation: reveal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
-  .r1 { animation-delay: 0.05s; }
-  .r2 { animation-delay: 0.18s; }
-  .r3 { animation-delay: 0.32s; }
-  .r4 { animation-delay: 0.46s; }
-  @keyframes reveal { to { opacity: 1; transform: translateY(0); } }
-  @media (prefers-reduced-motion: reduce) {
-    .reveal { animation: none; opacity: 1; transform: none; }
-    html { scroll-behavior: auto; }
-  }
-
-  /* ============ SECTION ============ */
-  section { padding: 110px 32px; position: relative; }
-  .container { max-width: 1280px; margin: 0 auto; }
-  .section-header {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    margin-bottom: 48px;
-    gap: 32px;
-    flex-wrap: wrap;
-  }
-  .section-title {
-    font-weight: 600;
-    font-size: clamp(30px, 3.6vw, 48px);
-    letter-spacing: -0.03em;
-    line-height: 1.05;
-    max-width: 800px;
-  }
-  .section-action {
-    font-size: 13px;
-    color: var(--text-2);
-    border: 1px solid var(--border-2);
-    padding: 10px 16px;
-    border-radius: 100px;
-    transition: all 0.2s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .section-action:hover {
-    color: var(--text);
-    border-color: var(--accent);
-    background: var(--accent-tint);
-  }
-
-  /* ============ WORK ============ */
-  .work {
-    background: var(--bg);
-    border-top: 1px solid var(--border);
-    padding-top: 90px;
-  }
-  .work-filter-wrap {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 24px;
-    flex-wrap: wrap;
-  }
-  .work-filter {
-    display: flex;
-    gap: 4px;
-    padding: 4px;
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    border-radius: 100px;
-    font-size: 13px;
-    position: relative;
-  }
-  .work-filter button {
-    padding: 8px 18px;
-    border-radius: 100px;
-    color: var(--text-3);
-    transition: all 0.3s ease;
-    position: relative;
-    z-index: 2;
-    white-space: nowrap;
-  }
-  .work-filter button.active { color: #fff; }
-  .work-filter button:hover:not(.active) { color: var(--text); }
-  .work-filter-pill {
-    position: absolute;
-    top: 4px;
-    bottom: 4px;
-    background: var(--accent);
-    border-radius: 100px;
-    transition: all 0.4s cubic-bezier(0.65, 0, 0.35, 1);
-    z-index: 1;
-  }
-
-  .work-list {
-    border-top: 1px solid var(--border);
-    overflow-anchor: none;
-  }
-  .work-item {
-    border-bottom: 1px solid var(--border);
-    transition: background 0.3s ease;
-    cursor: pointer;
-    overflow: hidden;
-  }
-  .work-item:hover { background: var(--bg-2); }
-  .work-item.open { background: var(--bg-2); }
-  .work-item.hidden { display: none; }
-  .work-row {
-    display: grid;
-    grid-template-columns: 90px 1fr 240px 110px 36px;
-    gap: 24px;
-    padding: 22px 16px;
-    align-items: center;
-  }
-  .work-year {
-    font-size: 13px;
-    color: var(--text);
-    font-weight: 600;
-  }
-  .work-title {
-    font-size: 18px;
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    line-height: 1.3;
-    transition: color 0.2s ease;
-  }
-  .work-item:hover .work-title { color: var(--accent); }
-  .work-venue {
-    font-size: 12px;
-    color: var(--text-3);
-  }
-  .work-cat {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 100px;
-    text-align: center;
-    justify-self: start;
-    white-space: nowrap;
-  }
-  .work-cat.applied { background: var(--accent-tint); color: var(--accent); border: 1px solid var(--accent-line); }
-  .work-cat.published { background: rgba(140, 106, 40, 0.08); color: #7A5A1E; border: 1px solid rgba(140, 106, 40, 0.3); }
-  .work-cat.research { background: var(--bg-3); color: var(--text-2); border: 1px solid var(--border); }
-  .work-cat.submitted { background: rgba(23, 105, 68, 0.08); color: #166341; border: 1px solid rgba(23, 105, 68, 0.3); }
-  .work-toggle {
-    width: 30px; height: 30px;
-    border-radius: 50%;
-    border: 1px solid var(--border-2);
-    display: grid;
-    place-items: center;
-    color: var(--text-2);
-    transition: all 0.4s cubic-bezier(0.65, 0, 0.35, 1);
-    justify-self: end;
-  }
-  .work-item.open .work-toggle {
-    transform: rotate(45deg);
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
-  }
-  .work-item.flash { animation: flashHighlight 1.2s ease-out; }
-  @keyframes flashHighlight {
-    0% { background: rgba(27, 51, 88, 0.1); }
-    100% { background: var(--bg-2); }
-  }
-  .work-detail {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.6s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  .work-item.open .work-detail { max-height: 900px; }
-  .work-detail-inner {
-    display: grid;
-    grid-template-columns: 90px 1fr 240px 110px 36px;
-    gap: 24px;
-    padding: 0 16px 32px;
-  }
-  .work-detail-body {
-    grid-column: 2 / 3;
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--text-2);
-  }
-  .work-detail-body p + p { margin-top: 12px; }
-  .work-detail-body strong { color: var(--text); font-weight: 600; }
-  .work-detail-body a { color: var(--accent); border-bottom: 1px solid var(--accent-line); padding-bottom: 1px; }
-  .work-impact {
-    grid-column: 3 / 5;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 18px;
-    align-self: start;
-  }
-  .work-impact-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    padding: 6px 0;
-    font-size: 13px;
-    gap: 12px;
-  }
-  .work-impact-row dt { color: var(--text-3); flex-shrink: 0; }
-  .work-impact-row dd { color: var(--text); font-weight: 500; text-align: right; }
-  .work-impact-row dd a { color: var(--accent); border-bottom: 1px solid var(--accent-line); padding-bottom: 1px; }
-
-  /* ============ ABOUT ============ */
-  .about {
-    background: var(--bg);
-    border-top: 1px solid var(--border);
-  }
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: 64px;
-    align-items: start;
-  }
-  .about-portrait {
-    aspect-ratio: 4 / 5;
-    border-radius: 12px;
-    background: var(--bg-3);
-    border: 1px solid var(--border);
-    overflow: hidden;
-    position: sticky;
-    top: 24px;
-  }
-  .about-portrait-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 25%;
-  }
-  .about-text p {
-    font-size: 18px;
-    line-height: 1.65;
-    color: var(--text-2);
-    margin-bottom: 18px;
-  }
-  .about-text p strong { color: var(--text); font-weight: 600; }
-  .about-cta-row {
-    margin-top: 24px;
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .photo-strip-wrap {
-    margin-top: 64px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
-    padding-bottom: 8px;
-  }
-  .photo-strip-wrap::-webkit-scrollbar { display: none; }
-  .photo-strip {
-    display: flex;
-    gap: 16px;
-    width: max-content;
-    padding-right: 32px;
-  }
-  .photo-strip-item {
-    width: 280px;
-    aspect-ratio: 4 / 5;
-    background: var(--bg-3);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    position: relative;
-    overflow: hidden;
-    flex-shrink: 0;
-    transition: transform 0.3s ease;
-  }
-  .photo-strip-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-  }
-  .photo-strip-item:hover { transform: translateY(-4px); border-color: var(--border-2); }
-  .photo-strip-item .caption {
-    position: absolute;
-    bottom: 12px;
-    left: 12px;
-    right: 12px;
-    font-size: 11px;
-    color: #fff;
-    text-shadow: 0 1px 4px rgba(0,0,0,0.5);
-    padding-top: 10px;
-    border-top: 1px solid rgba(255,255,255,0.35);
-    z-index: 2;
-    display: flex;
-    justify-content: space-between;
-  }
-
-  /* ============ CONTACT ============ */
-  .contact { padding: 130px 32px 80px; background: var(--bg-2); border-top: 1px solid var(--border); }
-  .contact-inner {
-    max-width: 1280px;
-    margin: 0 auto;
-  }
-  .contact-title {
-    font-weight: 600;
-    font-size: clamp(48px, 8vw, 120px);
-    line-height: 0.95;
-    letter-spacing: -0.04em;
-    margin-bottom: 32px;
-  }
-  .contact-meta {
-    font-size: 18px;
-    line-height: 1.5;
-    color: var(--text-2);
-    max-width: 720px;
-    margin-bottom: 48px;
-  }
-  .contact-links {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    border-top: 1px solid var(--border);
-    padding-top: 24px;
-  }
-  .contact-link {
-    display: block;
-    padding: 22px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    transition: all 0.3s ease;
-  }
-  .contact-link:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
-  }
-  .contact-link dt {
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-3);
-    margin-bottom: 8px;
-  }
-  .contact-link dd {
-    font-size: 16px;
-    color: var(--text);
-    font-weight: 500;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .contact-link dd::after {
-    content: "→";
-    color: var(--text-3);
-    transition: all 0.2s ease;
-  }
-  .contact-link:hover dd::after { color: var(--accent); transform: translateX(4px); }
-
-  footer {
-    padding: 32px;
-    border-top: 1px solid var(--border);
-    text-align: center;
-    font-size: 12px;
-    color: var(--text-3);
-    background: var(--bg-2);
-  }
-
-  /* ============ MOBILE ============ */
-  @media (max-width: 900px) {
-    section, .contact, footer, .featured { padding-left: 20px; padding-right: 20px; }
-    .featured { padding-top: 16px; padding-bottom: 16px; }
-    .featured-track { font-size: 14px; }
-    .featured-divider { margin: 0 8px; }
-    .featured-inner { gap: 14px; }
-    .hero { min-height: auto; padding-bottom: 0; }
-    .hero-photo { position: relative; width: 100%; height: 50vh; }
-    .hero-photo::after {
-      background: linear-gradient(180deg, transparent 0%, transparent 50%, var(--bg) 100%);
-    }
-    .hero-content { padding: 40px 20px; min-height: auto; }
-    .hero-title { font-size: 40px; }
-    .hero-meta-strip { grid-template-columns: 1fr 1fr; gap: 20px; }
-    .hero-stat-num { font-size: 24px; }
-    .section-header { flex-direction: column; align-items: stretch; }
-    .work-row, .work-detail-inner {
-      grid-template-columns: 1fr;
-      gap: 6px;
-      padding: 16px;
-    }
-    .work-toggle { display: none; }
-    .work-row .work-toggle, .work-row .work-cat { display: grid; }
-    .work-row .work-cat { justify-self: start; margin-top: 6px; }
-    .work-row .work-toggle { justify-self: end; margin-top: 8px; display: grid; }
-    .work-detail-body, .work-impact { grid-column: 1; }
-    .work-impact { margin-top: 16px; }
-    .about-grid { grid-template-columns: 1fr; gap: 32px; }
-    .about-portrait { position: static; max-width: 320px; }
-    .photo-strip-item { width: 220px; }
-    .contact-title { font-size: 48px; }
-    .contact-links { grid-template-columns: 1fr 1fr; }
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grahm Gaydos: AI policy, from authority on paper to power in practice</title>
+<meta name="description" content="I turn AI policy from authority on paper into power in practice. I work out what powers, procedures, information and institutional capacity are needed to govern AI in practice, and whether existing or proposed policies provide them.">
+<link rel="alternate" type="text/plain" href="summary.txt" title="Plain-text summary for recruiters, screening tools and AI assistants">
+<link rel="canonical" href="https://grahmgaydos.com/">
+<meta name="author" content="Grahm Gaydos">
+<meta name="keywords" content="AI policy, AI governance, AI regulation, policy analyst, state AI legislation, public sector AI, federal AI procurement">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Grahm Gaydos: AI policy, from authority on paper to power in practice">
+<meta property="og:description" content="I work out what powers, procedures, information and institutional capacity are needed to govern AI in practice, and whether existing or proposed policies provide them.">
+<meta property="og:url" content="https://grahmgaydos.com/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Grahm Gaydos","url":"https://grahmgaydos.com/","description":"I turn AI policy from authority on paper into power in practice. I work out what powers, procedures, information and institutional capacity are needed to govern AI in practice, and whether existing or proposed policies provide them.","sameAs":["https://www.linkedin.com/in/grahmtuohygaydos/"],"knowsAbout":["AI policy","AI governance","AI regulation","State AI legislation","Public sector AI","Federal AI procurement","State capacity","Policy analysis"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Cambridge"},{"@type":"CollegeOrUniversity","name":"University of Oxford"},{"@type":"CollegeOrUniversity","name":"Williams College"}],"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"MSc in Social Science of the Internet, University of Oxford","credentialCategory":"degree"},{"@type":"EducationalOccupationalCredential","name":"BA in Political Science, Williams College","credentialCategory":"degree"}],"subjectOf":{"@type":"DigitalDocument","name":"Plain-text summary","url":"https://grahmgaydos.com/summary.txt","encodingFormat":"text/plain"}}}
+</script>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ============ FEATURED (top banner) ============ -->
-<section id="featured" class="featured">
-  <div class="featured-inner">
-    <span class="featured-label">Featured</span>
-    <div class="featured-marquee">
-      <div class="featured-track" id="featuredTrack">
-        <!-- half 1 (populated by script into two identical halves) -->
-        <span class="featured-group">
-          <a href="#work-ai4pm" class="featured-link-inline" data-target="work-ai4pm">
-            From Pilot to Policy <span class="meta">Oxford · 2026</span>
-          </a>
-          <span class="featured-divider">·</span>
-          <a href="#work-aisi" class="featured-link-inline" data-target="work-aisi">
-            Governed Opacity <span class="meta">Oxford · 2025</span>
-          </a>
-          <span class="featured-divider">·</span>
-          <a href="#work-digital-innovation" class="featured-link-inline" data-target="work-digital-innovation">
-            Digital Innovation &amp; Governance <span class="meta">Oxford · 2024</span>
-          </a>
-          <span class="featured-divider">·</span>
-        </span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ HERO ============ -->
-<header class="hero">
-  <div class="hero-photo">
-    <img src="images/standing_casual.JPG" alt="Grahm Gaydos" class="hero-photo-img" />
-  </div>
-  <div class="hero-content">
-    <h1 class="hero-title reveal r1">
-      I work on AI policy<br/>
-      at the layer where<br/>
-      <span class="accent">promises get tested.</span>
-    </h1>
-    <p class="hero-bio reveal r2">
-      <strong>I'm Grahm Gaydos</strong>, an AI policy researcher and recent MSc graduate of the Oxford Internet Institute. My work concerns the institutional layer through which technology policy is actually delivered—the procurement criteria, assessment frameworks, and stakeholder negotiations that determine what governments acquire, who builds it, and whether it performs. I have led frontier-AI tool evaluation and governance design for Jefferson County, Colorado; published policy research with the Westminster Foundation for Democracy; addressed the United Nations; and completed an MSc with a thesis examining how federal procurement memoranda shape AI adoption.
-    </p>
-    <div class="hero-cta-row reveal r3">
-      <a class="btn btn-primary" href="#work">Selected work <span class="arrow">→</span></a>
-      <a class="btn btn-secondary" href="#about">About <span class="arrow">→</span></a>
-      <a class="btn btn-secondary" href="#contact">Contact <span class="arrow">→</span></a>
-    </div>
-    <div class="hero-meta-strip reveal r4">
-      <div>
-        <div class="hero-stat-num">500K+</div>
-        <div class="hero-stat-label">Residents Served · JeffCo Emerging Technologies Team</div>
-      </div>
-      <div>
-        <div class="hero-stat-num">3</div>
-        <div class="hero-stat-label">Published Works</div>
-      </div>
-      <div>
-        <div class="hero-stat-num">1</div>
-        <div class="hero-stat-label">UN Floor Address · ICT Working Group</div>
-      </div>
-      <div>
-        <div class="hero-stat-num">2028</div>
-        <div class="hero-stat-label">USA Triathlon Olympic Track</div>
-      </div>
-    </div>
-  </div>
+<header class="bar">
+  <a class="nm" href="#top">Grahm Gaydos</a>
+  <nav aria-label="Sections">
+    <a href="#what-i-do">What I do</a>
+    <a href="#questions">Questions</a>
+    <a href="#record">On the record</a>
+    <a href="#contact">Work with me</a>
+    <a class="ext" href="files/GaydosResume2026Updated.pdf">Resume</a>
+    <a class="ext" href="https://www.linkedin.com/in/grahmtuohygaydos/">LinkedIn</a>
+  </nav>
 </header>
 
-<!-- ============ WORK ============ -->
-<section id="work" class="work">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Selected work</h2>
-      <a class="section-action" href="files/GaydosResume2026Updated.pdf" target="_blank" rel="noopener">Download CV <span>↓</span></a>
-    </div>
+<main id="top">
 
-    <div class="work-filter-wrap">
-      <div class="work-filter" id="workFilter">
-        <div class="work-filter-pill" id="filterPill"></div>
-        <button class="active" data-filter="all">All</button>
-        <button data-filter="applied">Applied</button>
-        <button data-filter="published">Published</button>
-        <button data-filter="research">Research</button>
+<section class="stage" aria-labelledby="tagline">
+  <div class="left">
+    <h1 id="tagline">I turn AI policy<br>from authority <em>on paper</em><br>into <mark class="pen">power in practice.</mark></h1>
+    <p class="msg">I work out what powers, procedures, information and institutional capacity are needed to govern AI in practice, and whether existing or proposed policies provide them.</p>
+    <div class="who">
+      <figure class="card"><img src="images/portrait-tall.jpg" alt="Grahm Gaydos" width="600" height="750"></figure>
+      <p><b>Grahm Gaydos</b><br>MPhil in Digital Policy, University of Cambridge, in progress, expected June 2027<br>MSc in Social Science of the Internet, University of Oxford<br><a href="files/GaydosResume2026Updated.pdf">Resume (PDF)</a></p>
+    </div>
+  </div>
+
+  <div class="desk">
+    <article class="sheet" aria-label="Excerpts from Colorado Senate Bill 26-189">
+      <p class="tag" aria-hidden="true"><span class="w">Click</span><span class="n">Tap</span> a highlight</p>
+      <p class="cap"><b>Colorado Senate Bill 26-189</b> Signed May 2026, in force 1 January 2027.</p>
+      <p><b>6-1-1705. Consumer rights.</b> (1) (a) WHEN A CONSUMER EXPERIENCES AN ADVERSE OUTCOME RESULTING FROM A CONSEQUENTIAL DECISION IN WHICH A COVERED ADMT MATERIALLY INFLUENCES THE CONSEQUENTIAL DECISION, <mark data-n="1">THE CONSUMER MAY REQUEST</mark> AND THE DEPLOYER SHALL PROVIDE IN RESPONSE TO THE REQUEST:</p>
+      <p class="om">* * *</p>
+      <p>(II) AN OPPORTUNITY FOR <mark data-n="2">MEANINGFUL HUMAN REVIEW</mark> AND RECONSIDERATION OF THE CONSEQUENTIAL DECISION, <mark data-n="3">TO THE EXTENT COMMERCIALLY REASONABLE</mark>.</p>
+      <button type="button" class="unfold" id="unfold" aria-expanded="false" aria-controls="rest">Show the enforcement section</button>
+      <div class="rest" id="rest">
+      <p class="om">* * *</p>
+      <p><b>6-1-1706. Enforcement by the attorney general.</b> (1) (a) THE ATTORNEY GENERAL SHALL ENFORCE THIS PART 17 THROUGH THE "COLORADO CONSUMER PROTECTION ACT", THIS ARTICLE 1. (b) VIOLATIONS OF THE DISCLOSURE REQUIREMENTS AND CONSUMER RIGHTS DESCRIBED IN SECTIONS 6-1-1702, 6-1-1703, 6-1-1704, AND 6-1-1705 ARE <mark data-n="5">ENFORCEABLE EXCLUSIVELY BY THE ATTORNEY GENERAL</mark> WITHOUT REGARD TO ANY OTHER PROVISION IN THIS TITLE 6.</p>
+      <p class="om">* * *</p>
+      <p>(3) (a) PRIOR TO ANY ENFORCEMENT ACTION FOR A VIOLATION OF THIS PART 17, THE ATTORNEY GENERAL SHALL ISSUE A NOTICE OF VIOLATION TO A DEVELOPER OR DEPLOYER <mark data-n="6">IF A CURE IS DEEMED POSSIBLE BY THE ATTORNEY GENERAL</mark>. (b) IF THE DEVELOPER OR DEPLOYER FAILS TO CURE A VIOLATION <mark data-n="7">WITHIN SIXTY DAYS AFTER RECEIPT OF A NOTICE OF VIOLATION</mark>, THE ATTORNEY GENERAL MAY BRING AN ACTION PURSUANT TO THIS SECTION.</p>
+      <p class="om">* * *</p>
+      <p>(4) <mark data-n="8">NOTHING IN THIS PART 17 CREATES A NEW PRIVATE RIGHT OF ACTION</mark>.</p>
+      <p class="om">* * *</p>
       </div>
-    </div>
+      <p class="src">Excerpts from the <a href="https://leg.colorado.gov/bill_files/116432/download">enacted text</a>. Asterisks mark where I’ve left text out, and the section headings are shortened.</p>
+    </article>
 
-    <div class="work-list" id="workList">
-
-  <!-- 2026 — MSc thesis (submitted) -->
-  <article class="work-item" data-cat="published" id="work-thesis">
-    <div class="work-row">
-      <div class="work-year">2026</div>
-      <h4 class="work-title">Procurement and Process: an interrupted time series analysis of federal AI contracting after the 2024 OMB AI procurement memoranda</h4>
-      <div class="work-venue">Oxford Internet Institute · MSc thesis</div>
-      <div class="work-cat submitted">Submitted</div>
-      <div class="work-toggle">+</div>
-    </div>
-    <div class="work-detail">
-      <div class="work-detail-inner">
-        <div class="work-detail-body">
-          <p>An interrupted time series analysis of US federal contracting data examining whether the 2024 Office of Management and Budget (OMB) AI procurement memoranda measurably shifted agency-level AI adoption.</p>
-          <p>Identifies AI-related contract actions across roughly 7,200 agency-months and tests for level shifts at the M-24-10 (March 2024) and M-24-18 (September 2024) intervention points. <strong>Distinguishes between extensive-margin (frequency) and intensive-margin (volume) responses</strong> — a distinction with direct implications for how administrative AI policy is read as a regulatory instrument. <a href="thesis.html">Full chart and methodology →</a></p>
-        </div>
-        <div class="work-impact">
-          <div class="work-impact-row"><dt>For</dt><dd>MSc thesis · OII</dd></div>
-          <div class="work-impact-row"><dt>Status</dt><dd>Submitted · August 2026</dd></div>
-          <div class="work-impact-row"><dt>Tools</dt><dd>R · Stata · fixest</dd></div>
-          <div class="work-impact-row"><dt>Read</dt><dd><a href="files/gaydos-procurement-and-process-thesis-2026.pdf" target="_blank" rel="noopener">Download (PDF) ↓</a></dd></div>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 2026 — AI4PM pilot scalability paper -->
-  <article class="work-item" data-cat="research" id="work-ai4pm">
-    <div class="work-row">
-      <div class="work-year">2026</div>
-      <h4 class="work-title">From Pilot to Policy: why government AI pilots stagnate, and what that tells us about institutional capacity</h4>
-      <div class="work-venue">AI for Policymaking · Essay</div>
-      <div class="work-cat research">Research</div>
-      <div class="work-toggle">+</div>
-    </div>
-    <div class="work-detail">
-      <div class="work-detail-inner">
-        <div class="work-detail-body">
-          <p>An argument that the persistent failure of public-sector AI pilots to scale into deployment is not a technology problem or a funding problem — it is a structural feature of how the pilot apparatus itself is institutionally built. <strong>Pilots succeed because they are exempted from the procurement, governance, and accountability structures that deployment would have to operate within.</strong></p>
-          <p>The same exemptions that make pilots succeed are the conditions that prevent them from progressing. Stagnation is the system working precisely as the institutional environment has forced it to.</p>
-        </div>
-        <div class="work-impact">
-          <div class="work-impact-row"><dt>For</dt><dd>AI for Policymaking · coursework</dd></div>
-          <div class="work-impact-row"><dt>Read</dt><dd><a href="files/gaydos-from-pilot-to-policy-ai4pm-2026.pdf" target="_blank" rel="noopener">Download (PDF) ↓</a></dd></div>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 2026 — Governed Opacity -->
-  <article class="work-item" data-cat="research" id="work-aisi">
-    <div class="work-row">
-      <div class="work-year">2026</div>
-      <h4 class="work-title">Governed Opacity: the EU AI Act's unresolved tension between prohibiting and institutionalising information asymmetry</h4>
-      <div class="work-venue">Law and the Internet · Coursework</div>
-      <div class="work-cat research">Research</div>
-      <div class="work-toggle">+</div>
-    </div>
-    <div class="work-detail">
-      <div class="work-detail-inner">
-        <div class="work-detail-body">
-          <p>Argues that the EU AI Act draws no coherent conceptual line between harmful and productive information asymmetry — Article 5 prohibits certain forms of opacity outright, while Articles 57–63 institutionalise opacity as a precondition for innovation.</p>
-          <p>The Act's boundary between the two is not principled but procedural and distributive: <strong>it calibrates who benefits from informational asymmetry and on what terms</strong>, rather than resolving the underlying tension.</p>
-        </div>
-        <div class="work-impact">
-          <div class="work-impact-row"><dt>For</dt><dd>Law and the Internet · coursework</dd></div>
-          <div class="work-impact-row"><dt>Read</dt><dd><a href="files/gaydos-governed-opacity-2026.pdf" target="_blank" rel="noopener">Download (PDF) ↓</a></dd></div>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 2025 — JeffCo governance framework -->
-  <article class="work-item" data-cat="applied" id="work-jeffco">
-    <div class="work-row">
-      <div class="work-year">2025</div>
-      <h4 class="work-title">Jefferson County's first frontier-AI governance framework</h4>
-      <div class="work-venue">Jefferson Co. · Colorado</div>
-      <div class="work-cat applied">Applied</div>
-      <div class="work-toggle">+</div>
-    </div>
-    <div class="work-detail">
-      <div class="work-detail-inner">
-        <div class="work-detail-body">
-          <p>Contributed to the design and adoption of the County's <strong>first governance framework for frontier AI models</strong>, establishing institutional procedures for evaluating, piloting, and scaling emerging technologies across departments serving over 500,000 residents.</p>
-          <p>Led qualitative stakeholder interviews with department leads across government divisions and synthesised findings to shape the framework's evaluation, pilot, and scale-up procedures.</p>
-        </div>
-        <div class="work-impact">
-          <div class="work-impact-row"><dt>For</dt><dd>Jefferson County · adopted</dd></div>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 2025 — JeffCo 8-criterion assessment framework -->
-  <article class="work-item" data-cat="applied" id="work-jeffco-assessment">
-    <div class="work-row">
-      <div class="work-year">2025</div>
-      <h4 class="work-title">An 8-criterion structured assessment framework for AI tool procurement</h4>
-      <div class="work-venue">Jefferson Co. · Colorado</div>
-      <div class="work-cat applied">Applied</div>
-      <div class="work-toggle">+</div>
-    </div>
-    <div class="work-detail">
-      <div class="work-detail-inner">
-        <div class="work-detail-body">
-          <p>Co-designed an <strong>8-criterion structured assessment framework</strong> for evaluating frontier AI tools against procurement requirements, workflow constraints, governance risk, and political context. Combined qualitative evaluation with light quantitative scoring to reduce evaluator bias and produce a consistent evidence base for procurement decisions.</p>
-          <p>Used to assess frontier AI tools for County adoption; outputs informed leadership's technology decisions and were incorporated into the broader governance framework.</p>
-        </div>
-        <div class="work-impact">
-          <div class="work-impact-row"><dt>For</dt><dd>Jefferson County tool evaluation</dd></div>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 2025 — JeffCo pilot proposals -->
-  <article class="work-item" data-cat="applied" id="work-jeffco-pilots">
-    <div class="work-row">
-      <div class="work-year">2025</div>
-      <h4 class="work-title">Five pilot proposals for departmental AI adoption</h4>
-      <div class="work-venue">Jefferson Co. · Colorado</div>
-      <div class="work-cat applied">Applied</div>
-      <div class="work-toggle">+</div>
-    </div>
-    <div class="work-detail">
-      <div class="work-detail-inner">
-        <div class="work-detail-body">
-          <p>Authored <strong>five pilot proposals</strong> for the project management team evaluating frontier AI tools for departmental adoption. Each proposal assessed implementation feasibility, governance risk, and operational impact — translating abstract technology guidance into concrete pilot designs that the County could actually run.</p>
-        </div>
-        <div class="work-impact">
-          <div class="work-impact-row"><dt>For</dt><dd>Jefferson County project management</dd></div>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 2025 — Healthcare.gov senior thesis -->
-  <article class="work-item" data-cat="published" id="work-healthcare">
-    <div class="work-row">
-      <div class="work-year">2025</div>
-      <h4 class="work-title">The 2013 Healthcare.gov Launch &amp; State Capacity in the Digital Age</h4>
-      <div class="work-venue">Williams College · Senior thesis</div>
-      <div class="work-cat published">Published</div>
-      <div class="work-toggle">+</div>
-    </div>
-    <div class="work-detail">
-      <div class="work-detail-inner">
-        <div class="work-detail-body">
-          <p>Mixed-methods study using qualitative and archival analysis of procurement documentation, government reports, and organisational case studies to trace how <strong>procurement failures upstream of the 2013 Healthcare.gov rollout determined delivery outcomes.</strong></p>
-          <p>The argument: the launch crisis was a procurement crisis before it was a software crisis. Sets up the procurement-as-governance frame extended in the MSc thesis.</p>
-        </div>
-        <div class="work-impact">
-          <div class="work-impact-row"><dt>For</dt><dd>Senior thesis · Political Science</dd></div>
-          <div class="work-impact-row"><dt>Read</dt><dd><a href="files/gaydos-healthcare-state-capacity-2025.pdf" target="_blank" rel="noopener">Download (PDF) ↓</a></dd></div>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 2024 — WFD report -->
-  <article class="work-item" data-cat="published" id="work-wfd">
-    <div class="work-row">
-      <div class="work-year">2024</div>
-      <h4 class="work-title">AI &amp; Democracy: Landscape, Risks &amp; Opportunities for the Democracy Support Sector</h4>
-      <div class="work-venue">Westminster Foundation for Democracy</div>
-      <div class="work-cat published">Published</div>
-      <div class="work-toggle">+</div>
-    </div>
-    <div class="work-detail">
-      <div class="work-detail-inner">
-        <div class="work-detail-body">
-          <p>Managed a 3-month research project from scoping through publication, delivering a <strong>15,000-word policy report</strong> on AI and democracy promotion. Incorporated a literature review of <strong>50+ sources</strong>, stakeholder insights, and a policy memo with recommendations now used to inform organisational strategy.</p>
-          <p>Developed a working definition of AI for the democracy support sector and translated it into a briefing deck presented to WFD staff and external partners, packaging complex policy research for varied audiences.</p>
-        </div>
-        <div class="work-impact">
-          <div class="work-impact-row"><dt>For</dt><dd>Westminster Foundation for Democracy</dd></div>
-          <div class="work-impact-row"><dt>Length</dt><dd>15,000 words</dd></div>
-          <div class="work-impact-row"><dt>Read</dt><dd><a href="https://www.wfd.org/what-we-do/resources/artificial-intelligence-ai-action-preliminary-review-ai-use-democracy-support" target="_blank" rel="noopener">wfd.org ↗</a></dd></div>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 2024 — AI & Electoral Integrity -->
-  <article class="work-item" data-cat="published" id="work-elections">
-    <div class="work-row">
-      <div class="work-year">2024</div>
-      <h4 class="work-title">AI &amp; Electoral Integrity</h4>
-      <div class="work-venue">Williams Class of 1945 World Fellowship</div>
-      <div class="work-cat published">Published</div>
-      <div class="work-toggle">+</div>
-    </div>
-    <div class="work-detail">
-      <div class="work-detail-inner">
-        <div class="work-detail-body">
-          <p>Eight-week fellowship project on AI's impact on democratic practices and elections — synthesising primary sourcing, case studies, stakeholder interviews, and quantitative data collection. <strong>The report deliberately resists the genre's pull toward speculation</strong>; the goal was a usable baseline rather than scenario-building.</p>
-        </div>
-        <div class="work-impact">
-          <div class="work-impact-row"><dt>For</dt><dd>Class of 1945 Fellowship</dd></div>
-          <div class="work-impact-row"><dt>Read</dt><dd><a href="files/gaydos-ai-electoral-integrity-2024.pdf" target="_blank" rel="noopener">Download (PDF) ↓</a></dd></div>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 2024 — Digital Innovation & Governance -->
-  <article class="work-item" data-cat="research" id="work-digital-innovation">
-    <div class="work-row">
-      <div class="work-year">2024</div>
-      <h4 class="work-title">Digital Innovation and Governance: how states should respond to authority challenges from digital platforms</h4>
-      <div class="work-venue">Oxford · Coursework</div>
-      <div class="work-cat research">Research</div>
-      <div class="work-toggle">+</div>
-    </div>
-    <div class="work-detail">
-      <div class="work-detail-inner">
-        <div class="work-detail-body">
-          <p>A 5,000-word essay produced under tutorial supervision at Oxford, examining how states — particularly those with limited means or resources — should respond to challenges to their authority from digital platforms. <strong>Treats sovereignty as a multidimensional resource rather than a binary status</strong>, and traces what kinds of state responses are actually viable across legal, physical, and political dimensions.</p>
-        </div>
-        <div class="work-impact">
-          <div class="work-impact-row"><dt>For</dt><dd>Williams-Exeter Programme (WEPO)</dd></div>
-          <div class="work-impact-row"><dt>Length</dt><dd>~5,000 words</dd></div>
-          <div class="work-impact-row"><dt>Read</dt><dd><a href="files/gaydos-digital-innovation-governance-2024.pdf" target="_blank" rel="noopener">Download (PDF) ↓</a></dd></div>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 2023 — UN floor address -->
-  <article class="work-item" data-cat="applied" id="work-un">
-    <div class="work-row">
-      <div class="work-year">2023</div>
-      <h4 class="work-title">UN floor address &amp; youth statement on ICTs</h4>
-      <div class="work-venue">2023 NPT PrepCom · NAPF</div>
-      <div class="work-cat applied">Applied</div>
-      <div class="work-toggle">+</div>
-    </div>
-    <div class="work-detail">
-      <div class="work-detail-inner">
-        <div class="work-detail-body">
-          <p>Selected by peers to <strong>draft the youth statement</strong> for the 2023 Nuclear Non-Proliferation Treaty Preparatory Committee, and delivered the address on the role of information and communications technologies in security policy. Briefed parliamentarians and members of Congress on the AI–nuclear nexus throughout 2023.</p>
-          <p>Prepared speech materials for civil society partners and UN representatives, helping communicate policy positions on AI governance, emerging technologies, and international security in clear, public-facing language.</p>
-        </div>
-        <div class="work-impact">
-          <div class="work-impact-row"><dt>For</dt><dd>2023 NPT PrepCom · UN floor</dd></div>
-          <div class="work-impact-row"><dt>Watch</dt><dd><a href="https://youtu.be/Iinr2R1cWSs?si=qGpaLV6DiO2gLEYy" target="_blank" rel="noopener">youtube.com ↗</a></dd></div>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 2023 — NAPF AI use policy guidance -->
-  <article class="work-item" data-cat="applied" id="work-napf-ai-policy">
-    <div class="work-row">
-      <div class="work-year">2023</div>
-      <h4 class="work-title">Generative-AI use policy guidance for the Nuclear Age Peace Foundation</h4>
-      <div class="work-venue">NAPF · Reverse the Trend</div>
-      <div class="work-cat applied">Applied</div>
-      <div class="work-toggle">+</div>
-    </div>
-    <div class="work-detail">
-      <div class="work-detail-inner">
-        <div class="work-detail-body">
-          <p>Researched the AI–nuclear nexus and produced <strong>internal-use policy guidance</strong> on organisational use of generative AI for the Nuclear Age Peace Foundation. The guidance covered acceptable use cases, governance considerations, and the boundary between research and operational deployment in a small-organisation context.</p>
-          <p>Spearheaded internal discussions with NAPF staff about implementing the guidance in day-to-day work.</p>
-        </div>
-        <div class="work-impact">
-          <div class="work-impact-row"><dt>For</dt><dd>NAPF · internal use</dd></div>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 2022 — Colorado Governor's Office -->
-  <article class="work-item" data-cat="applied" id="work-gov">
-    <div class="work-row">
-      <div class="work-year">2022</div>
-      <h4 class="work-title">Executive appointment orders &amp; board pipeline</h4>
-      <div class="work-venue">Office of the Governor · Colorado</div>
-      <div class="work-cat applied">Applied</div>
-      <div class="work-toggle">+</div>
-    </div>
-    <div class="work-detail">
-      <div class="work-detail-inner">
-        <div class="work-detail-body">
-          <p>Drafted executive appointment orders and governmental memos at the Office of Boards and Commissions; managed candidate pipeline across <strong>12 active board vacancies</strong>, coordinating with appointees and agency staff on state-level operations.</p>
-        </div>
-        <div class="work-impact">
-          <div class="work-impact-row"><dt>For</dt><dd>Office of Boards &amp; Commissions</dd></div>
-        </div>
-      </div>
-    </div>
-  </article>
-
-    </div>
+    <ol class="notes" id="notes" aria-label="The questions I ask about the highlighted phrases">
+      <li id="n1"><p class="ask">Will anyone ask?</p><p>The company has to tell you <a href="https://leg.colorado.gov/bill_files/116432/download">within 30 days</a> that a system helped shape a decision. After that, it’s on you to read the notice, understand it, and make a request. A notice that came with a one-step way to ask would do more than simply a right alone.</p></li>
+      <li id="n2"><p class="ask">Who ensures the reviewer didn’t just agree?</p><p>The act says a reviewer can’t default to the system’s output. The company has to keep a record of each review, but no one else sees it unless the attorney general asks. Reporting how often reviewers overturn the system would show whether the reviews are actually having an impact.</p></li>
+      <li id="n3"><p class="ask">Who can argue with the numbers?</p><p>A company that turns down a review has to back that up with evidence, such as cost estimates. The attorney general’s office needs someone who can tell a good estimate from a bad one, or a set standard for what counts as too costly.</p></li>
+      <li id="n5"><p class="ask">How many cases can one office take?</p><p>For the first budget year, <a href="https://leg.colorado.gov/bill_files/116432/download">the act</a> gives the attorney general’s department $46,190, on the assumption that it only needs about half of a full-time post. That may not be enough for the state to act at all—funding and training should match the caseload the law creates.</p></li>
+      <li id="n6"><p class="ask">What can still be fixed afterwards?</p><p>A missing notice can be sent late, but a job or apartment that went to someone else can’t simply be taken back. The rules should say what counts as a cure when the harm is already done.</p></li>
+      <li id="n7"><p class="ask">When does this start to bite?</p><p>The attorney general’s office <a href="https://coag.gov/app/uploads/2026/12/2026.12.11-ADMT-Chatbot-Cover-Letter_.pdf">says it won’t enforce</a> for the first three months. After that, a company usually gets sixty days to fix a violation before it can be sued, unless it broke the law knowingly. Keeping count of repeat notices would tell an honest mistake from a company that is continually skirting the rules.</p></li>
+      <li id="n8"><p class="ask">So what can a person do on their own?</p><p>Very little. Their only course of action is to file a complaint with the attorney general, which will need to be easy to find and utilize. The act leaves their rights under older laws alone, and whether those give them a route is <a href="#cambridge">what my Cambridge dissertation actually tests</a>.</p></li>
+    </ol>
   </div>
 </section>
 
-<!-- ============ ABOUT ============ -->
-<section id="about" class="about">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">About</h2>
-    </div>
+<section class="sec do" id="what-i-do" aria-labelledby="h-do">
+  <div>
+  <h2 id="h-do">What I do</h2>
+  <p class="lead">I like the nitty gritty of AI policy: <mark class="pen">the details that decide whether a rule does anything once it meets a real institution.</mark></p>
+  <div class="prose">
+    <p>Take any power a law provides—someone has to use it, under some procedure, on information they can actually get, with the staff and budget they actually have. I work out whether those pieces are in place, in both existing and proposed law, and what it would take to make it function in practice.</p>
+  </div>
+  <ul class="jobs" aria-label="Work I’ve delivered">
+    <li><b>The first binding framework for frontier AI for a county of over half a million residents</b> <span>Jefferson County, Colorado</span></li>
+    <li><b>A published 15,000-word report on AI in democracy support that fed global policy discussions</b> <span>Westminster Foundation for Democracy</span></li>
+    <li><b>A statement on information and communications technology, written and delivered at the United Nations</b> <span>Reverse the Trend</span></li>
+    <li><b>Advocacy efforts and talking points on the AI-nuclear nexus which directly impacted US policy</b> <span>Nuclear Age Peace Foundation</span></li>
+  </ul>
+  </div>
+  <figure class="card big"><img src="images/campus.jpg" alt="Grahm Gaydos outdoors on a college campus in autumn" width="960" height="1294"></figure>
+</section>
 
-    <div class="about-grid">
-      <div class="about-portrait">
-        <img src="images/suit_standing.JPG" alt="Grahm Gaydos" class="about-portrait-img" />
-      </div>
-      <div class="about-text">
-        <p>I grew up in Colorado and studied Political Science at <strong>Williams College</strong>, where I also competed in NCAA Cross Country and Track. I was drawn to policy work by a recurring observation: the distance between what governments say about technology and what they deliver is usually determined by the institutional infrastructure underneath—who translates regulation into implementation, who shapes requirements before decisions are formalised, and who holds the standing to see a recommendation through. I have spent the past several years working precisely where those gaps close: in <strong>Jefferson County</strong>, at the <strong>Westminster Foundation for Democracy</strong>, at the <strong>United Nations</strong>, and most recently at the <strong>Oxford Internet Institute</strong>, where I completed my MSc.</p>
-        <p>I am equally at home in a policy review, a stakeholder negotiation, or a research seminar, and I translate readily among the three. I write quickly and precisely—<strong>I would rather deliver a five-page brief that moves a decision than a fifty-page report that goes unread</strong>—and I am candid about whether a recommendation will survive contact with the institution it must operate within, and prepared to redraft it until it will. Beyond my research, I compete on the <strong>USA Triathlon National Development Team</strong>, with the aim of qualifying for the 2028 Olympic Games.</p>
-        <p><strong>I am open to fellowships, research roles, and policy positions</strong>—particularly with teams working on the institutional conditions of AI deployment.</p>
+<section class="sec" id="questions" aria-labelledby="h-q">
+  <h2 id="h-q">Questions I’ve worked on</h2>
 
-        <div class="about-cta-row">
-          <a class="btn btn-primary" href="#contact">Get in touch <span class="arrow">→</span></a>
-          <a class="btn btn-secondary" href="/files/GaydosResume2026Updated.pdf" target="_blank" rel="noopener">Download CV (PDF) <span class="arrow">↓</span></a>
-        </div>
-      </div>
+  <article class="lead-q" id="cambridge">
+    <p class="meta">MPhil dissertation, University of Cambridge, in progress</p>
+    <h3>When AI harms someone, can <mark class="pen">existing law actually do anything about it?</mark></h3>
+    <div class="case">
+      <p>Before a state or the federal government writes a new AI-focused law, it should know what existing law already does. I take real incidents from the AI Incident Database and run each one through the law that was in force at the time, then through new statutes in California, Colorado and Illinois, to show what protection new, AI-focused laws actually add.</p>
+      <p>Take one that’s in the courts now. Derek Mobley applied for more than 100 jobs through companies that screen applicants with Workday’s software, and says he was turned down every time. He’s suing Workday, not the employers, and says its tools screen people out by race, age and disability. Workday denies it.</p>
     </div>
+    <figure class="fig test" id="route">
+      <figcaption>A harm has a legal route only when all three of these hold. Untick one to see what happens when it fails.</figcaption>
+      <table>
+        <thead><tr><td></td><th scope="col">Law already in force</th><th scope="col">Colorado’s new law, had it applied</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Does the law cover this harm?</th><td><label><input type="checkbox" data-side="before" checked><span>Yes. Civil rights law bans discrimination in hiring by race, age or disability.</span></label></td><td><label><input type="checkbox" data-side="after" checked><span>Yes. It covers a rejection where the software was more than a trivial factor, biased or not.</span></label></td></tr>
+          <tr><th scope="row">Can someone be held responsible?</th><td><label><input type="checkbox" data-side="before" checked><span>So far. In 2024 <a href="https://clm.com/wp-content/uploads/2024/07/mobley-v.-workday-order.pdf">the judge let the case go ahead</a> on the theory that Workday acts for the employers.</span></label></td><td><label><input type="checkbox" data-side="after" checked><span>Yes. The employer owes the applicant a notice and a human review, and the software company has to tell the employer what its tool can’t do.</span></label></td></tr>
+          <tr><th scope="row">Can anyone bring a case?</th><td><label><input type="checkbox" data-side="before" checked><span>Yes. Mobley sued, and others aged 40 and over have been allowed to join.</span></label></td><td><label><input type="checkbox" data-side="after" checked><span>Only the attorney general.</span></label></td></tr>
+        </tbody>
+      </table>
+      <p class="out" id="route-out" aria-live="polite"></p>
+    </figure>
+  </article>
 
-    <div class="photo-strip-wrap">
-      <div class="photo-strip">
-        <div class="photo-strip-item">
-          <img src="images/un_speech.jpeg" alt="Speaking at the UN" class="photo-strip-img" />
-          <div class="caption"><span>2023</span><span>NPT PrepCom</span></div>
-        </div>
-        <div class="photo-strip-item">
-          <img src="images/oxford.jpg" alt="Working at Oxford" class="photo-strip-img" />
-          <div class="caption"><span>2026</span><span>OII</span></div>
-        </div>
-        <div class="photo-strip-item">
-          <img src="images/triathlon.jpg" alt="Triathlon race" class="photo-strip-img" />
-          <div class="caption"><span>2025</span><span>NDT</span></div>
-        </div>
-        <div class="photo-strip-item">
-          <img src="images/graduation.jpeg" alt="Williams graduation" class="photo-strip-img" />
-          <div class="caption"><span>2025</span><span>Williams</span></div>
-        </div>
-        <div class="photo-strip-item">
-          <img src="images/thinking.JPG" alt="At work" class="photo-strip-img" />
-          <div class="caption"><span>2025</span><span>Oxford</span></div>
-        </div>
-        <div class="photo-strip-item">
-          <img src="images/co_capital.jpeg" alt="At the Colorado Capitol" class="photo-strip-img" />
-          <div class="caption"><span>2022</span><span>Colorado Capitol</span></div>
-        </div>
-      </div>
+  <article class="lead-q">
+    <p class="meta">MSc thesis, University of Oxford, 2026</p>
+    <h3>Can a government regulate its own use of AI <mark class="pen">without passing a law?</mark></h3>
+        <div class="pair">
+    <div>
+    <div class="case">
+      <p>The White House can’t pass AI legislation by itself, but it can tell agencies what they have to do before they use or buy AI—and in 2024, it did just that. Agencies had to name a chief AI officer, set up a governance board, publish a list of their AI uses, and manage the risks of systems that affect people’s rights or safety. The rules took force on 1 December 2024, and the next administration partly repealed them four months later.</p>
+      <p>That offered a rare chance to check whether rules like these change what agencies actually do. I went through 63 million federal contract records, tracked civilian AI transactions over ten years, and measured what changed once the rules became enforceable, and again after the repeal.</p>
     </div>
+    </div>
+    <figure class="fig" id="shift">
+      <figcaption>Civilian AI contract actions a month, before and after enforcement</figcaption>
+      <div id="shift-svg" role="img" aria-label="The fitted trend rises slowly from about 59 actions a month in January 2022 to 75 in December 2024. After enforcement it climbs steeply, reaching about 115 by September 2025, where the earlier trend predicted 79. A marker shows the partial repeal in April 2025."></div>
+      <p class="out" id="shift-out" aria-live="polite"></p>
+      <p class="fine">Trend lines from my thesis, with controls for yearly September obligation spiking. <button type="button" id="shift-again">Play again</button></p>
+    </figure>
+    </div>
+    <figure class="fig test" id="effects">
+      <figcaption>Four things the rules could have done, checked against the contract records.</figcaption>
+      <table>
+        <thead><tr><td></td><th scope="col">What you’d expect to see</th><th scope="col">What the records show</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Slow agencies down</th><td>Contracting drops when the rules take force.</td><td>Contracting had been growing by under one action a month. After the rules were instituted, it grew by about five a month—and repealing the rules didn’t stymie that growth.</td></tr>
+          <tr><th scope="row">Give agencies the go-ahead</th><td>Contracting picks up when the rules take force.</td><td>The closest fit—with terms and staff in place, buying AI became an ordinary decision.</td></tr>
+          <tr><th scope="row">Work only while they last</th><td>Contracting falls after the repeal.</td><td>No. After the repeal, AI contracting moved in step with civilian contracting as a whole, in part due to the durability the rules imposed.</td></tr>
+          <tr><th scope="row">Change only the wording</th><td>Agencies start using the word AI for things they already bought.</td><td>Can’t be ruled out. The records depend on how each contract is described.</td></tr>
+        </tbody>
+      </table>
+      <p class="out"><b>So government can regulate AI without passing a law, at least to a point.</b> AI contracting grew faster once the rules took force, and nine months on, it was about 45% above its earlier trend. But the government can’t fully see what it is governing: at least $2.3 billion went to AI vendors through subcontracts, under main contracts that don’t read as AI. The next set of rules needs reporting below the main contract.</p>
+    </figure>
+  </article>
+
+  <article class="lead-q">
+    <p class="meta">Jefferson County, Colorado, 2025</p>
+    <h3>What does a county <mark class="pen">need in place</mark> before it can use frontier AI responsibly?</h3>
+    <div class="case">
+      <p>I worked on the emerging technologies team in a county of more than 500,000 people. It already had an <a href="https://www.jeffco.us/DocumentCenter/View/43900/Use-of-Artificial-Intelligence-Tools-Procedure">AI procedure</a> telling staff to check what a tool says and keep confidential data out of it. The harder part was how a tool gets from an idea to daily work.</p>
+      <p>That takes more than a policy. A team of one to three people might be finding the tools, testing them, talking to the companies that sell them, and writing the rules, all at once.</p>
+    </div>
+    <figure class="fig test" id="county">
+      <figcaption>Five questions a tool has to get through.</figcaption>
+      <table>
+        <thead><tr><td></td><th scope="col">What it takes</th><th scope="col">What that looked like</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Is there a real problem to solve?</th><td>A look at what departments struggle with, before anyone picks a tool.</td><td>I interviewed department leads and talked through their own thoughts—and sometimes a simple, analog fix is better than a digital one.</td></tr>
+          <tr><th scope="row">Is the tool any good?</th><td>One way of judging every tool, and a record of what’s out there.</td><td>I helped design the assessment framework, and identified and logged more than 100 tools.</td></tr>
+          <tr><th scope="row">Does it work here?</th><td>A small trial, with the results measured before anyone commits.</td><td>Pilots and concrete measures to assess them. The county tracked how staff used AI tools to decide who should have them.</td></tr>
+          <tr><th scope="row">Who sets the rules?</th><td>Rules that bind, written by people who know how the tools get used.</td><td>I helped draft the county’s first binding framework for frontier AI. At the local level, the people writing the rules are often the ones putting the tools in place.</td></tr>
+          <tr><th scope="row">Can the county keep it running?</th><td>Staff who can look after a system when the person who set it up leaves.</td><td>With a team of one to three people, one departure can take most of the know-how with it.</td></tr>
+        </tbody>
+      </table>
+      <p class="out"><b>At the local level, capacity is personal.</b> Whether a county can govern AI may come down to whether one or two people stay in their jobs, and AI use at the local level is both similar to and completely different from deployment at other levels of government.</p>
+    </figure>
+  </article>
+
+  <div class="more">
+    <h3>Other papers</h3>
+    <ul>
+      <li><a href="files/gaydos-from-pilot-to-policy-ai4pm-2026.pdf">From Pilot to Policy</a><span>Why government AI pilots so rarely become everyday services. University of Oxford, 2026</span></li>
+      <li><a href="files/gaydos-governed-opacity-2026.pdf">Governed Opacity</a><span>Which secrecy the EU AI Act bans and which it protects. University of Oxford, 2026</span></li>
+      <li><a href="files/gaydos-healthcare-state-capacity-2025.pdf">Healthcare.gov and State Capacity in the Digital Age</a><span>What the launch showed about a state’s capacity to deliver its own flagship law. Senior thesis, Williams College, 2025</span></li>
+      <li><a href="files/gaydos-digital-innovation-governance-2024.pdf">Digital Innovation and Governance</a><span>What a state can do about a platform it has little power over. Exeter College, Oxford, 2024</span></li>
+    </ul>
   </div>
 </section>
 
-<!-- ============ CONTACT ============ -->
-<section id="contact" class="contact">
-  <div class="contact-inner">
-    <h2 class="contact-title">Let's talk.</h2>
-    <p class="contact-meta">
-      Open to fellowships, research roles, and policy positions in 2026—particularly with teams working on AI procurement, governance, or the institutional conditions of frontier AI deployment. Reasonably fast on email.
-    </p>
-    <div class="contact-links">
-      <a class="contact-link" href="mailto:grahm.gaydos@oii.ox.ac.uk">
-        <dt>Email</dt><dd>grahm.gaydos@oii.ox.ac.uk</dd>
-      </a>
-      <a class="contact-link" href="https://www.linkedin.com/in/grahmtuohygaydos/" target="_blank" rel="noopener">
-        <dt>LinkedIn</dt><dd>/in/grahmtuohygaydos</dd>
-      </a>
-      <a class="contact-link" href="https://www.instagram.com/grahm.tuohygaydos/" target="_blank" rel="noopener">
-        <dt>Instagram</dt><dd>@grahm.tuohygaydos</dd>
-      </a>
-      <a class="contact-link" href="/files/GaydosResume2026Updated.pdf" target="_blank" rel="noopener">
-        <dt>CV</dt><dd>Download (PDF)</dd>
-      </a>
-    </div>
+<section class="sec" id="record" aria-labelledby="h-r">
+  <h2 id="h-r">On the record</h2>
+  <div class="rec-wrap">
+    <ul class="rec">
+      <li><h3><a href="https://www.wfd.org/what-we-do/resources/artificial-intelligence-ai-action-preliminary-review-ai-use-democracy-support">Artificial intelligence (AI) in action: A preliminary review of AI use for democracy support</a></h3><p>Westminster Foundation for Democracy, 2024. How AI is being used in democracy support around the world, where the risks are, and what the field should do next.</p></li>
+      <li><h3><a href="https://www.wagingpeace.org/ict-youthstatement/">Youth statement on humanitarian law and the use of ICTs</a></h3><p>United Nations Open-ended Working Group on ICTs, New York, July 2023. Written and delivered for the Nuclear Age Peace Foundation. <a href="https://youtu.be/Iinr2R1cWSs">Watch the address</a></p></li>
+      <li><h3><a href="files/gaydos-ai-electoral-integrity-2024.pdf">AI Use in Electoral Contexts: Evidence-Based Findings</a></h3><p>Williams College Class of 1945 World Fellowship, 2024. What AI has actually done in elections so far, from case studies, interviews and data.</p></li>
+    </ul>
+    <figure class="snap card"><img src="images/un.jpg" alt="Grahm Gaydos at the United Nations, seated behind a placard reading Stakeholder 14" width="900" height="700"><figcaption>At the UN working group, 26 July 2023</figcaption></figure>
   </div>
 </section>
 
-<footer>
-  © 2026 Grahm Gaydos
+<section class="sec" id="contact" aria-labelledby="h-c">
+  <h2 id="h-c">Work with me</h2>
+  <p class="lead">I’m open to fellowships, research roles and policy positions, particularly with teams working on <mark class="pen">how AI rules are made to work</mark> in practice.</p>
+  <p class="reach"><a class="mail" data-u="hello" data-d="grahmgaydos.com" href="#contact">hello (at) grahmgaydos.com</a><a href="https://www.linkedin.com/in/grahmtuohygaydos/">LinkedIn</a><a href="files/GaydosResume2026Updated.pdf">Resume (PDF)</a></p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>Grahm Gaydos, 2026</p>
+  <p><a href="summary.txt">Plain-text summary of this page, for recruiters and AI tools</a></p>
 </footer>
 
-<script>
-// ============ Work item expand ============
-document.querySelectorAll('.work-item').forEach(item => {
-  item.addEventListener('click', (e) => {
-    if (e.target.tagName === 'A') return;
-    const wasOpen = item.classList.contains('open');
-    document.querySelectorAll('.work-item').forEach(i => i.classList.remove('open'));
-    if (!wasOpen) item.classList.add('open');
-  });
-});
+<div class="note" id="note" role="dialog" aria-label="My note" hidden><button type="button" id="note-x" aria-label="Close note">×</button><div id="note-b"></div></div>
 
-// ============ Work filter (manual) ============
-const filterButtons = document.querySelectorAll('#workFilter button');
-const filterPill = document.getElementById('filterPill');
-const filterWrap = document.getElementById('workFilter');
-
-function applyFilter(filter) {
-  filterButtons.forEach(b => {
-    b.classList.toggle('active', b.dataset.filter === filter);
-  });
-  const activeBtn = Array.from(filterButtons).find(b => b.dataset.filter === filter);
-  if (activeBtn) {
-    const wrapRect = filterWrap.getBoundingClientRect();
-    const btnRect = activeBtn.getBoundingClientRect();
-    filterPill.style.left = (btnRect.left - wrapRect.left) + 'px';
-    filterPill.style.width = btnRect.width + 'px';
-  }
-  document.querySelectorAll('.work-item').forEach(item => {
-    if (filter === 'all' || item.dataset.cat === filter) {
-      item.classList.remove('hidden');
-    } else {
-      item.classList.add('hidden');
-      item.classList.remove('open');
-    }
-  });
-}
-
-filterButtons.forEach(btn => {
-  btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
-});
-
-window.addEventListener('load', () => applyFilter('all'));
-window.addEventListener('resize', () => {
-  const active = Array.from(filterButtons).find(b => b.classList.contains('active'));
-  if (active) applyFilter(active.dataset.filter);
-});
-
-// ============ Featured marquee: duplicate content for a seamless loop ============
-(function () {
-  const track = document.getElementById('featuredTrack');
-  const marquee = track.parentElement;
-  const group = track.querySelector('.featured-group');
-
-  function buildLoop() {
-    // Reset to a single group
-    track.querySelectorAll('.featured-group').forEach((g, i) => { if (i > 0) g.remove(); });
-    const groupWidth = group.getBoundingClientRect().width;
-    const containerWidth = marquee.getBoundingClientRect().width;
-    if (!groupWidth) return;
-    // Each half must be at least as wide as the container; total = 2 halves
-    const perHalf = Math.max(1, Math.ceil(containerWidth / groupWidth));
-    const total = perHalf * 2;
-    for (let i = 1; i < total; i++) {
-      track.appendChild(group.cloneNode(true));
-    }
-  }
-  window.addEventListener('load', buildLoop);
-  let resizeTimer;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(buildLoop, 200);
-  });
-})();
-
-// ============ Featured links → scroll to work item, expand, flash (delegated) ============
-document.getElementById('featuredTrack').addEventListener('click', (e) => {
-  const link = e.target.closest('.featured-link-inline');
-  if (!link) return;
-  e.preventDefault();
-  const targetId = link.getAttribute('href').substring(1);
-  const targetEl = document.getElementById(targetId);
-  if (!targetEl) return;
-
-  applyFilter('all');
-
-  const yOffset = -24;
-  const yPos = targetEl.getBoundingClientRect().top + window.pageYOffset + yOffset;
-  window.scrollTo({ top: yPos, behavior: 'smooth' });
-
-  setTimeout(() => {
-    document.querySelectorAll('.work-item').forEach(i => i.classList.remove('open', 'flash'));
-    targetEl.classList.add('open', 'flash');
-    setTimeout(() => targetEl.classList.remove('flash'), 1200);
-  }, 600);
-});
-</script>
-
+<script src="site.js"></script>
 </body>
 </html>
