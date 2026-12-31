@@ -58,6 +58,7 @@ In 2024 the White House told federal agencies what they had to do before they us
 Findings: AI contracting had been growing by under one contract action a month. After the rules took force it grew by about five a month. Nine months on it was about 45% above its earlier trend (36 more actions a month, likely range 14 to 57). After the repeal, AI contracting moved in step with civilian contracting as a whole. At least $2.3 billion reached AI vendors through subcontracts under main contracts that don't read as AI, so the next set of rules needs reporting below the main contract.
 Conclusion: government can regulate AI without passing a law, at least to a point.
 Method: interrupted time series analysis of federal procurement data.
+Full thesis: https://grahmgaydos.com/files/gaydos-procurement-and-process-thesis-2026.pdf
 
 3. What does a county need in place before it can use frontier AI responsibly?
 Jefferson County, Colorado, 2025.
