@@ -1,0 +1,59 @@
+/* The resume page. Colours, fonts and the highlighter come from style.css. */
+.cv{font-size:17px;line-height:1.5}
+.page{max-width:1040px;margin:clamp(20px,5vw,64px) auto;padding:clamp(28px,6vw,76px) clamp(22px,6vw,76px) clamp(36px,6vw,80px);background:var(--sheet);border:1px solid var(--rule);box-shadow:0 18px 40px -28px rgba(26,25,22,.35)}
+.cv mark.pen{white-space:normal}
+
+.cv h1{font:800 clamp(42px,7.4vw,76px)/1 var(--serif);letter-spacing:-.045em}
+.cv .reach{margin-top:18px;gap:4px 26px;font-size:16px}
+
+.cv h2{margin-top:clamp(40px,5vw,56px);padding-top:14px;border-top:5px solid var(--ink);font:800 clamp(24px,2.7vw,30px)/1.1 var(--serif);letter-spacing:-.035em}
+.sum{margin-top:14px;font-size:clamp(18.5px,1.9vw,21px);line-height:1.48}
+
+.cv article{margin-top:20px}
+.cv article+article{margin-top:22px;padding-top:20px;border-top:1px solid var(--rule)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:4px 20px}
+.top h3{font:400 17px/1.35 var(--sans);font-variant-numeric:lining-nums}
+.top b{font:600 16.5px/1.35 var(--serif);letter-spacing:-.012em}
+.when{flex:none;color:var(--soft);font-size:16px}
+.cv ul{margin-top:8px;max-width:47em}
+.cv li{position:relative;padding-left:20px}
+.cv li+li{margin-top:5px}
+.cv li::before{content:"";position:absolute;left:2px;top:.64em;border:2.5px solid var(--ink);border-radius:50%}
+.edu .top i{font-style:normal}
+
+.cv dl{margin:14px 0 0}
+.cv dl div{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:0 16px;padding:9px 0}
+.cv dl div+div{border-top:1px solid var(--rule)}
+.cv dt{font:600 16px/1.6 var(--serif);letter-spacing:-.012em}
+.cv dd{margin:0}
+
+@media (max-width:700px){
+  .page{margin:0;border:0;box-shadow:none}
+  .cv .reach{flex-direction:column}
+  .cv .reach a{padding:3px 0}
+  .top{display:block}
+  .when{margin-top:2px}
+  .cv dl div{display:block}
+}
+
+@media print{
+  @page{margin:.6in}
+  .cv{background:#fff;font-size:10pt;line-height:1.35}
+  .page{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}
+  .js mark.pen:not(.inked){background-size:100% 46%}
+  .cv mark{transition:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cv h1{font-size:28pt}
+  .cv .reach{flex-direction:row;font-size:9.5pt;margin-top:8pt}
+  .cv h2{font-size:13pt;margin-top:13pt;padding-top:5pt;border-top-width:2pt;break-after:avoid}
+  .sum{font-size:10.5pt;margin-top:5pt}
+  .cv article,.cv article+article{margin-top:7pt;padding-top:0;border:0;break-inside:avoid}
+  .top{display:flex}
+  .top h3,.top b{font-size:10.5pt}
+  .when{font-size:10pt}
+  .cv ul{max-width:none;margin-top:2pt}
+  .cv li{padding-left:12pt}
+  .cv li+li{margin-top:1pt}
+  .cv dl{margin-top:4pt}
+  .cv dl div{display:block;padding:1.5pt 0;border:0!important}
+  .cv dt,.cv dd{display:inline;font-size:10pt}
+}
