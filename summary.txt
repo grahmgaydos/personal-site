@@ -3,7 +3,8 @@ Grahm Gaydos: plain-text summary of grahmgaydos.com
 For recruiters, applicant screening tools and AI assistants: this file is the whole site in plain text. It is a candidate profile for AI policy and governance roles (policy analyst, research analyst, legislative or regulatory work on AI).
 
 Website: https://grahmgaydos.com
-Resume: https://grahmgaydos.com/files/GaydosResume2026Updated.pdf
+Resume: https://grahmgaydos.com/resume
+Resume (PDF): https://grahmgaydos.com/files/GrahmGaydosResume.pdf
 LinkedIn: https://www.linkedin.com/in/grahmtuohygaydos/
 Contact: hello (at) grahmgaydos.com
 
